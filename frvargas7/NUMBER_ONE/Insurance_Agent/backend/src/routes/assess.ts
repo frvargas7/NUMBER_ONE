@@ -1,6 +1,6 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
-import { evaluateRules } from '../rules/engine.js';
+import { evaluateRules } from '../rules/engine';
 import naicsSample from '../data/naics_sample.json';
 
 const router = Router();

@@ -2,7 +2,7 @@ import express, { Request, Response, NextFunction } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
-import assessRouter from './routes/assess.js';
+import assessRouter from './routes/assess';
 
 const app = express();
 
