@@ -1,0 +1,102 @@
+[
+    {
+        "id": "rule-workers-comp-001",
+        "name": "Workers Comp for Employees/1099",
+        "coverageId": "workers_comp",
+        "coverageName": "Workers' Compensation",
+        "category": "legal",
+        "when": [
+            { "field": "has1099", "op": "true" }
+        ],
+        "reason": "Engaging 1099 contractors typically triggers workers' comp requirements in many states."
+    },
+    {
+        "id": "rule-gl-001",
+        "name": "General Liability for Client Job Sites",
+        "coverageId": "general_liability",
+        "coverageName": "General Liability",
+        "category": "recommended",
+        "when": [
+            { "field": "clientJobSites", "op": "true" }
+        ],
+        "reason": "Work performed at client locations increases slip-and-fall and property damage exposure."
+    },
+    {
+        "id": "rule-eo-001",
+        "name": "Professional Advice Triggers E&O",
+        "coverageId": "errors_omissions",
+        "coverageName": "Professional Liability (E&O)",
+        "category": "recommended",
+        "when": [
+            { "field": "providesProfessionalAdvice", "op": "true" }
+        ],
+        "reason": "Providing professional advice can lead to negligence claims; E&O mitigates this."
+    },
+    {
+        "id": "rule-auto-001",
+        "name": "Commercial Auto when using vehicles for business",
+        "coverageId": "commercial_auto",
+        "coverageName": "Commercial Auto",
+        "category": "recommended",
+        "when": [
+            { "field": "usesVehicles", "op": "true" }
+        ],
+        "reason": "Driving for business purposes introduces auto liability beyond personal policies."
+    },
+    {
+        "id": "rule-cyber-phi-001",
+        "name": "Cyber if handling PHI",
+        "coverageId": "cyber_liability",
+        "coverageName": "Cyber Liability",
+        "category": "recommended",
+        "when": [
+            { "field": "handlesPHI", "op": "true" }
+        ],
+        "reason": "Handling PHI introduces data breach risks and regulatory fines exposure."
+    },
+    {
+        "id": "rule-liquor-001",
+        "name": "Liquor Liability for Alcohol Handling",
+        "coverageId": "liquor_liability",
+        "coverageName": "Liquor Liability",
+        "category": "legal",
+        "when": [
+            { "field": "handlesAlcohol", "op": "true" }
+        ],
+        "reason": "Alcohol service often requires liquor liability coverage by statute or contract."
+    },
+    {
+        "id": "rule-gov-001",
+        "name": "Gov Contracts often require GL",
+        "coverageId": "general_liability",
+        "coverageName": "General Liability",
+        "category": "legal",
+        "when": [
+            { "field": "hasGovContracts", "op": "overlaps", "value": ["federal", "state", "local"] }
+        ],
+        "reason": "Government contracts commonly mandate general liability coverage with specified limits."
+    },
+    {
+        "id": "rule-high-revenue-umbrella",
+        "name": "Umbrella for higher revenue or contract value",
+        "coverageId": "umbrella_liability",
+        "coverageName": "Commercial Umbrella",
+        "category": "recommended",
+        "when": [
+            { "field": "annualRevenue", "op": "gte", "value": 500000 },
+            { "field": "typicalContractValue", "op": "gte", "value": 100000 }
+        ],
+        "reason": "Higher revenue and contract sizes benefit from excess liability limits."
+    },
+    {
+        "id": "rule-naics-construction-gl",
+        "name": "Construction industry strongly recommends GL",
+        "coverageId": "general_liability",
+        "coverageName": "General Liability",
+        "category": "recommended",
+        "when": [
+            { "field": "industry", "op": "in", "value": ["Construction", "Contracting"] }
+        ],
+        "reason": "Construction-related operations have elevated third-party injury/property risks."
+    }
+]
