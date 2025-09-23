@@ -1,0 +1,25 @@
+version: '3.9'
+services:
+  backend:
+    build: ./backend
+    container_name: solopreneur-backend
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - FRONTEND_ORIGIN=http://localhost:5173
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:4000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  frontend:
+    build: ./frontend
+    container_name: solopreneur-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_BACKEND_URL=http://localhost:4000
+    depends_on:
+      backend:
+        condition: service_healthy
